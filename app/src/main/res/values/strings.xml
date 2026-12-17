@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tunnel Mate</string>
+    <string name="navigation_drawer_open">เปิดเมนู</string>
+    <string name="navigation_drawer_close">ปิดเมนู</string>
+
+    <!-- Drawer -->
+    <string name="nav_header_title">จัดการ VPN ทั้งหมด</string>
+    <string name="nav_home">หน้าแรก</string>
+    <string name="nav_profiles">จัดการโปรไฟล์</string>
+    <string name="nav_tools">เครื่องมือ</string>
+    <string name="nav_backup">สำรอง/กู้คืน</string>
+    <string name="nav_crash">Crash Log</string>
+    <string name="nav_bypass">Bypass Mode</string>
+    <string name="nav_share_wifi">แชร์ VPN (Wi‑Fi)</string>
+    <string name="nav_other">อื่นๆ</string>
+    <string name="nav_theme">เปลี่ยนธีม</string>
+    <string name="nav_language">ภาษา / Language</string>
+    <string name="nav_about">เกี่ยวกับ</string>
+    <string name="nav_exit">ออกจากแอป</string>
+
+    <!-- Connection -->
+    <string name="status_not_connected">ยังไม่เชื่อมต่อ</string>
+    <string name="status_connected">เชื่อมต่อแล้ว</string>
+    <string name="status_connecting">กำลังเชื่อมต่อ…</string>
+    <string name="status_disconnecting">กำลังตัดการเชื่อมต่อ…</string>
+    <string name="active_configuration">การตั้งค่าที่ใช้งาน</string>
+    <string name="downlink">ดาวน์ลิงก์</string>
+    <string name="uplink">อัปลิงก์</string>
+    <string name="tab_main">MAIN</string>
+    <string name="tab_chart">CHART</string>
+    <string name="tab_log">LOG</string>
+    <string name="nav_bottom_home">Home</string>
+    <string name="nav_bottom_chart">CHART</string>
+    <string name="nav_bottom_log">Log</string>
+    <string name="nav_bottom_configs">CONFIGS</string>
+    <string name="connect">เชื่อมต่อ</string>
+    <string name="disconnect">ตัดการเชื่อมต่อ</string>
+
+    <!-- Configs -->
+    <string name="title_configs">CONFIGS</string>
+    <string name="search_hint">ค้นหาชื่อ / host…</string>
+    <string name="btn_ping">Ping</string>
+    <string name="btn_best_ping">ดีสุด</string>
+    <string name="btn_sub">Sub</string>
+    <string name="empty_profiles">ยังไม่มีโปรไฟล์</string>
+    <string name="empty_profiles_hint">ยังไม่ได้ตั้งค่าคอนฟิก\nกดปุ่ม + มุมล่างขวาเพื่อเพิ่ม</string>
+    <string name="menu_remove_dup">ลบโปรไฟล์ชื่อซ้ำ</string>
+    <string name="menu_export_all">ส่งออกทั้งหมด</string>
+    <string name="menu_import">นำเข้า</string>
+
+    <!-- Common -->
+    <string name="ok">ตกลง</string>
+    <string name="cancel">ยกเลิก</string>
+    <string name="save">บันทึก</string>
+    <string name="delete">ลบ</string>
+    <string name="edit">แก้ไข</string>
+    <string name="share">แชร์</string>
+    <string name="close">ปิด</string>
+    <string name="loading">กำลังโหลด…</string>
+    <string name="exit_confirm_title">ออกจากแอป?</string>
+    <string name="exit_confirm_message">ต้องการปิด Tunnel Mate หรือไม่</string>
+
+    <!-- Theme / Language -->
+    <string name="theme_title">เลือกธีม</string>
+    <string name="theme_system">ตามระบบ (System)</string>
+    <string name="theme_light">สว่าง (Light)</string>
+    <string name="theme_dark">มืด (Dark)</string>
+    <string name="language_title">เลือกภาษา</string>
+    <string name="language_thai">ไทย</string>
+    <string name="language_english">English</string>
+    <string name="language_changed">เปลี่ยนภาษาแล้ว</string>
+    <string name="about_title">เกี่ยวกับ Tunnel Mate</string>
+    <string name="about_message">Tunnel Mate (VPN Manager)\nรองรับ SSH / Proxy / V2Ray\nเวอร์ชัน 1.0</string>
+
+    <!-- Share / Backup / Bypass titles -->
+    <string name="title_share_vpn">แชร์ VPN</string>
+    <string name="title_share_subtitle">Wi‑Fi / Hotspot · SOCKS5</string>
+    <string name="title_backup">สำรอง / กู้คืน</string>
+    <string name="title_backup_subtitle">Backup &amp; Restore</string>
+    <string name="title_bypass">Bypass Mode</string>
+    <string name="title_bypass_subtitle">แอปที่ใช้เน็ตตรง ไม่ผ่าน VPN</string>
+    <string name="title_profile_edit">แก้ไขโปรไฟล์</string>
+    <string name="title_profile_add">เพิ่มโปรไฟล์</string>
+    <string name="title_profile_subtitle">SSH / Proxy / V2Ray</string>
+
+    <string name="ad_free_time">เวลาปลอดโฆษณา</string>
+    <string name="pts">คะแนน</string>
+    <string name="not_connected_bracket">[ ยังไม่เชื่อมต่อ ]</string>
+    <string name="connected_bracket">[ เชื่อมต่อแล้ว ]</string>
+    <string name="share_section_1">1. เปิดแชร์</string>
+    <string name="share_section_2">2. ที่อยู่ Proxy</string>
+    <string name="share_section_3">3. ความปลอดภัย (แนะนำ)</string>
+    <string name="share_section_4">4. ส่งค่าไปเครื่องลูก</string>
+    <string name="share_section_5">5. วิธีใช้</string>
+    <string name="share_enable">เปิดแชร์ SOCKS5 ให้เครื่องอื่น</string>
+    <string name="share_auth">รหัสผ่าน SOCKS5</string>
+    <string name="share_auth_hint">กันคนในวง Wi‑Fi ใช้ Proxy โดยไม่ได้รับอนุญาต</string>
+    <string name="btn_copy">คัดลอก</string>
+    <string name="btn_refresh_ip">รีเฟรช IP</string>
+    <string name="btn_save_auth">บันทึกรหัส (แล้ว Reconnect)</string>
+    <string name="clients_connected">Client ที่เชื่อมอยู่: %1$d</string>
+    <string name="log_empty">ยังไม่มี Log</string>
+    <string name="log_empty_hint">เมื่อเชื่อมต่อ VPN รายละเอียดจะแสดงที่นี่</string>
+    <string name="bypass_count">Bypass: %1$d แอป</string>
+    <string name="search_apps">ค้นหาแอป</string>
+    <string name="loading_apps">กำลังโหลดรายชื่อแอป…</string>
+    <string name="bypass_footer">แอปที่เลือกจะใช้อินเทอร์เน็ตโดยตรง ไม่ผ่าน VPN</string>
+
+
+    <string name="profile_not_set">ยังไม่ได้ตั้งค่า</string>
+    <string name="pts_format">%1$d คะแนน</string>
+    <string name="status_error">เกิดข้อผิดพลาด</string>
+    <string name="status_no_profile">ยังไม่มีโปรไฟล์</string>
+
+    <string name="pts_zero">0 คะแนน</string>
+
+    <string name="adfree_minutes">%1$d นาที</string>
+    <string name="adfree_hours_mins">%1$d ชม. %2$d น.</string>
+    <string name="adfree_tap_hint">แตะเพื่อรับคะแนน / แลกเวลา</string>
+    <string name="profile_header_default">โปรไฟล์</string>
+    <string name="profile_header_subtitle">SSH / Proxy / V2Ray</string>
+    <string name="section_basic">ข้อมูลพื้นฐาน</string>
+    <string name="hint_profile_name">ชื่อโปรไฟล์ *</string>
+    <string name="hint_protocol">โปรโตคอล</string>
+    <string name="section_server">เซิร์ฟเวอร์</string>
+    <string name="hint_host">Host / IP *</string>
+    <string name="hint_port">Port *</string>
+    <string name="section_account">บัญชีผู้ใช้</string>
+    <string name="hint_username">Username</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_ssh_auth">SSH Auth</string>
+    <string name="hint_private_key">Private Key (PEM)</string>
+    <string name="hint_key_passphrase">Key Passphrase</string>
+    <string name="section_ssh_tune">การปรับแต่ง SSH</string>
+    <string name="hint_connection_mode">Connection Mode</string>
+    <string name="hint_http_proxy">HTTP Proxy (host หรือ host:port)</string>
+    <string name="hint_proxy_port">Proxy Port (ว่าง = จาก host:port)</string>
+    <string name="hint_payload">Payload</string>
+    <string name="hint_sni">SNI</string>
+    <string name="hint_ssl_port">SSL Port (ว่าง = พอร์ต SSH)</string>
+    <string name="hint_udpgw_port">Udpgw Port</string>
+    <string name="section_dns">DNS</string>
+    <string name="hint_dns1">DNS 1</string>
+    <string name="hint_dns2">DNS 2</string>
+    <string name="section_v2ray">V2Ray / VLESS</string>
+    <string name="hint_v2ray_type">Type</string>
+    <string name="hint_v2ray_uuid">UUID</string>
+    <string name="hint_v2ray_path">Path</string>
+    <string name="hint_v2ray_host">Host (header)</string>
+    <string name="hint_v2ray_service">Service Name (gRPC)</string>
+    <string name="hint_v2ray_flow">Flow</string>
+    <string name="hint_v2ray_security">Security</string>
+    <string name="label_tls_on">เปิด TLS</string>
+    <string name="section_fragment">Fragment (เลี่ยง DPI / โปรค่าย)</string>
+    <string name="section_options">ตัวเลือกเพิ่มเติม</string>
+    <string name="label_auto_connect">เชื่อมต่อเมื่อเปิดเครื่อง</string>
+    <string name="btn_save_profile">บันทึกโปรไฟล์</string>
+    <string name="title_profile_add_clipboard">เพิ่มโปรไฟล์ (จาก Clipboard)</string>
+    <string name="dup_name_title">ชื่อซ้ำ</string>
+    <string name="dup_name_message">มีโปรไฟล์ชื่อ "%1$s" อยู่แล้ว
+(Host: %2$s)
+
+กรุณาตั้งชื่อใหม่ที่ไม่ซ้ำ</string>
+    <string name="error_name_exists">ชื่อนี้มีอยู่แล้ว</string>
+    <string name="toast_saved">บันทึกแล้ว</string>
+</resources>
