@@ -20,9 +20,26 @@ android {
         }
     }
 
+    // แยก APK ตามสถาปัตยกรรม CPU เพื่อลดขนาดไฟล์ที่ผู้ใช้ต้องดาวน์โหลด
+    // ยังคงรองรับ ARM64, ARM32 และ x86 ทั้งหมด
+    splits {
+        abi {
+            enable true
+            reset()
+            include 'arm64-v8a', 'armeabi-v7a', 'x86', 'x86_64'
+            universalApk false
+        }
+    }
+
     buildTypes {
-        release {
+        debug {
+            // Debug คงค่าเดิมเพื่อให้ทดสอบและแก้ปัญหาได้ง่าย
             minifyEnabled false
+        }
+        release {
+            // R8 + Resource Shrinking ใช้เฉพาะ Release
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }

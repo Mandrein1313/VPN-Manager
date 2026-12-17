@@ -39,30 +39,34 @@ public class ConnectivityChecker {
         cancelled.set(false);
         exec.execute(() -> {
             boolean ok = false;
-            String reason = "VPN route not ready";
-            // ตรวจ SOCKS ก่อน ไม่รอ DNS ของระบบซึ่งอาจช้า/ยังไม่พร้อมหลังสร้าง TUN
-            for (int attempt = 1; attempt <= 3 && !cancelled.get(); attempt++) {
-                VpnLogger.i("ConnectivityChecker", "Fast check " + attempt + "/3");
-                int[] ports = {1080, 10808, 1081};
-                for (int port : ports) {
-                    if (cancelled.get()) break;
-                    if (trySocksConnect(port, "1.1.1.1", 80)) {
+            String reason = "unknown";
+            try {
+                for (int attempt = 1; attempt <= 5 && !cancelled.get(); attempt++) {
+                    VpnLogger.i("ConnectivityChecker", "Attempt " + attempt + "/5");
+                    Result r = runOnce();
+                    if (r.ok) {
                         ok = true;
-                        reason = "SOCKS TCP OK on " + port;
+                        reason = "DNS + TCP OK";
+                        VpnLogger.i("ConnectivityChecker", "✅ Connectivity verified (" + reason + ")");
                         break;
                     }
+                    VpnLogger.w("ConnectivityChecker",
+                            "Attempt " + attempt + " failed — DNS=" + r.dnsOk + " TCP=" + r.tcpOk);
+                    if (attempt < 5) {
+                        try { Thread.sleep(1500); } catch (InterruptedException ignored) {}
+                    } else {
+                        reason = "Connection not verified";
+                        VpnLogger.e("ConnectivityChecker", "❌ Failed after 5 attempts");
+                    }
                 }
-                if (ok) break;
-                if (attempt < 3 && !cancelled.get()) {
-                    try { Thread.sleep(400); }
-                    catch (InterruptedException e) { Thread.currentThread().interrupt(); break; }
-                }
+            } catch (Exception e) {
+                reason = e.getMessage() != null ? e.getMessage() : "error";
             }
-            final boolean ready = ok;
-            final String result = reason;
-            if (cb != null && !cancelled.get()) {
-                if (ready) cb.onReady();
-                else cb.onFailed(result);
+            final boolean fOk = ok;
+            final String fReason = reason;
+            if (cb != null) {
+                if (fOk) cb.onReady();
+                else cb.onFailed(fReason);
             }
         });
     }
@@ -133,8 +137,8 @@ public class ConnectivityChecker {
         Socket s = null;
         try {
             s = new Socket();
-            s.connect(new InetSocketAddress("127.0.0.1", socksPort), 500);
-            s.setSoTimeout(1200);
+            s.connect(new InetSocketAddress("127.0.0.1", socksPort), 1500);
+            s.setSoTimeout(5000);
             OutputStream out = s.getOutputStream();
             InputStream in = s.getInputStream();
 
@@ -172,8 +176,8 @@ public class ConnectivityChecker {
         Socket s = null;
         try {
             s = new Socket();
-            s.connect(new InetSocketAddress("127.0.0.1", socksPort), 500);
-            s.setSoTimeout(1200);
+            s.connect(new InetSocketAddress("127.0.0.1", socksPort), 1500);
+            s.setSoTimeout(6000);
             OutputStream out = s.getOutputStream();
             InputStream in = s.getInputStream();
 

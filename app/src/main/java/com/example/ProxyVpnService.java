@@ -525,7 +525,8 @@ public class ProxyVpnService extends VpnService
                 VpnLogger.w(TAG, "setUnderlyingNetworks failed: " + t.getMessage());
             }
 
-            VpnLogger.i(TAG, "VPN interface established — starting connection without fixed delay...");
+            try { Thread.sleep(500); } catch (InterruptedException ignored) {}
+            VpnLogger.i(TAG, "VPN fully established — starting connection...");
 
             connectSshAndSocks(profile);
 
@@ -616,7 +617,8 @@ public class ProxyVpnService extends VpnService
                 updateNotification("VPN แชร์ Proxy :" + Socks5Server.LOCAL_PORT);
             }
 
-            VpnLogger.i(TAG, "SOCKS5 start returned — continuing to Tun2Socks");
+            try { Thread.sleep(500); } catch (InterruptedException ignored) {}
+            VpnLogger.i(TAG, "Waiting 500ms for SOCKS5 to be fully ready...");
 
             StatusBus.post(StatusBus.State.TUN2SOCKS_READY, "กำลังเปิด Tun2Socks...");
             updateNotification("กำลังเชื่อมต่อทราฟฟิก...");
@@ -655,7 +657,10 @@ public class ProxyVpnService extends VpnService
             tun2socksRunning = true;
             VpnLogger.i(TAG, "Tun2Socks started — VPN is active");
 
-            // ไม่หน่วงเวลาแบบ fix 800ms: ให้ตรวจเส้นทางจริงด้านล่างเป็นตัวตัดสิน
+            // FIRST CONNECT FIX
+            try { Thread.sleep(800); } catch (InterruptedException ignored) {}
+            VpnLogger.i(TAG, "[Fix] Waiting 800ms for tunnel to stabilize...");
+
             NetworkBinder.forceReroute(this);
             VpnLogger.i(TAG, "[Fix] Forced network reroute");
 
@@ -772,7 +777,7 @@ public class ProxyVpnService extends VpnService
                 "V2Ray พร้อม: 127.0.0.1:" + V2RayEngine.SOCKS_PORT);
         VpnLogger.i(TAG, "V2Ray started on port " + V2RayEngine.SOCKS_PORT);
 
-        // start() รอจน SOCKS พร้อมแล้ว จึงไม่ต้องหน่วงเพิ่ม 500ms
+        try { Thread.sleep(500); } catch (InterruptedException ignored) {}
 
         // ปิด SOCKS/bridge เก่า (กันชนพอร์ตตอนสลับจาก SSH)
         try {
@@ -785,6 +790,7 @@ public class ProxyVpnService extends VpnService
                 try { v2rayBridge.stop(); } catch (Exception ignored) {}
                 v2rayBridge = null;
             }
+            try { Thread.sleep(300); } catch (InterruptedException ignored) {}
         } catch (Exception ignored) {}
 
         // ⭐ เส้นทางหลัก: hev → V2Ray SOCKS ตรง (10808) — เหมือน v2rayNG ไม่ผ่าน Java bridge
@@ -871,7 +877,7 @@ public class ProxyVpnService extends VpnService
                 + (useBridge ? "bridge:1080→" : "")
                 + "V2Ray:" + V2RayEngine.SOCKS_PORT + ")");
 
-        // ตรวจเส้นทางจริงทันที ไม่รอ fixed 800ms
+        try { Thread.sleep(800); } catch (InterruptedException ignored) {}
 
         // เหมือน SSH: ตรวจ connectivity จริงก่อนประกาศ CONNECTED
         try {

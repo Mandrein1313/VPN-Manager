@@ -77,11 +77,8 @@ public class V2RayEngine {
         VpnLogger.i(TAG, "startLoop called");
 
         // รอ SOCKS พร้อม
-        for (int i = 0; i < 40; i++) {
-            try { Thread.sleep(100); } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                throw new Exception("Interrupted while waiting for V2Ray SOCKS", e);
-            }
+        for (int i = 0; i < 30; i++) {
+            try { Thread.sleep(200); } catch (InterruptedException ignored) {}
             if (checkSocksReady()) {
                 running = true;
                 VpnLogger.i(TAG, "V2Ray SOCKS5 ready on 127.0.0.1:" + SOCKS_PORT);
