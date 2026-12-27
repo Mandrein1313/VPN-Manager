@@ -37,6 +37,7 @@ import com.example.vpn.data.ProfileRepository;
 import com.example.vpn.model.Profile;
 import com.example.vpn.util.StyledToast;
 import com.example.vpn.util.RemoteGate;
+import com.example.vpn.util.ShopHelper;
 import com.example.vpn.util.StatusBus;
 import com.example.vpn.util.ThemePrefs;
 import com.example.vpn.util.VpnLogger;
@@ -763,6 +764,10 @@ public boolean onNavigationItemSelected(@NonNull MenuItem item) {
         // ⭐ หน้า Share WiFi
         startActivity(new Intent(this, ShareWifiActivity.class));
 
+    } else if (id == R.id.nav_shop) {
+        // เปิดร้านค้า — ไม่แสดง URL บนหน้าจอ
+        ShopHelper.openStore(this);
+
     } else if (id == R.id.nav_theme) {
         showThemeDialog();
 
@@ -927,16 +932,8 @@ public boolean onNavigationItemSelected(@NonNull MenuItem item) {
                 .setTitle("⭐ อัปเกรดเป็น PRO")
                 .setMessage(msg)
                 .setPositiveButton("สนใจ / ติดต่อซื้อ", (d, w) -> {
-                    // เปิดช่องทางขาย — แก้ลิงก์เป็นของคุณได้
-                    try {
-                        String url = "https://www.vpnjantit.com/"; // TODO: ลิงก์ร้าน / Line / Telegram
-                        android.content.Intent i = new android.content.Intent(
-                                android.content.Intent.ACTION_VIEW,
-                                android.net.Uri.parse(url));
-                        startActivity(i);
-                    } catch (Exception e) {
-                        StyledToast.error(this, "เปิดลิงก์ไม่ได้");
-                    }
+                    // เปิดร้านค้า (ไม่แสดง URL บนหน้าจอ)
+                    ShopHelper.openStore(this);
                 })
                 .setNeutralButton("เปิดใช้ทดลอง", (d, w) -> {
                     // โหมดทดสอบในเครื่อง — ถอดเมื่อต่อ billing จริง

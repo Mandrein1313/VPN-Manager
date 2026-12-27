@@ -40,6 +40,11 @@
     <item android:title="@string/nav_other">
         <menu>
             <item
+                android:id="@+id/nav_shop"
+                android:icon="@drawable/ic_nav_shop"
+                android:title="@string/nav_shop" />
+
+            <item
                 android:id="@+id/nav_theme"
                 android:icon="@drawable/ic_nav_theme"
                 android:title="@string/nav_theme" />

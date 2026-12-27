@@ -56,6 +56,7 @@ import com.example.vpn.util.ProfileExporter;
 import com.example.vpn.util.ProfileImporter;
 import com.example.vpn.util.StyledToast;
 import com.example.vpn.util.RemoteGate;
+import com.example.vpn.util.ShopHelper;
 import com.example.vpn.util.ThemePrefs;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -1251,6 +1252,9 @@ public boolean onNavigationItemSelected(@NonNull MenuItem item) {
             startActivity(new Intent(this, BypassActivity.class));
         } else if (id == R.id.nav_share_wifi) {
             startActivity(new Intent(this, ShareWifiActivity.class));
+        } else if (id == R.id.nav_shop) {
+            // เปิดร้านค้า — ไม่แสดง URL บนหน้าจอ
+            ShopHelper.openStore(this);
         } else if (id == R.id.nav_theme) {
             StyledToast.info(this, getString(R.string.theme_title));
         } else if (id == R.id.nav_language) {
